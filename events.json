@@ -1,0 +1,212 @@
+[
+ {
+  "date": "2026-11-22",
+  "time": "1:00 PM",
+  "title": "Steelers (16) @ Eagles (19)",
+  "type": "eagles"
+ },
+ {
+  "date": "2026-11-26",
+  "time": "4:30 PM",
+  "title": "Eagles (39) @ Cowboys (38)",
+  "type": "eagles"
+ },
+ {
+  "date": "2026-11-27",
+  "time": "3:00 PM",
+  "title": "⚽️ Nottingham Forest v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2026-12-02",
+  "time": "2:30 PM",
+  "title": "⚽️ Chelsea v Crystal Palace",
+  "type": "chelsea"
+ },
+ {
+  "date": "2026-12-05",
+  "time": "7:30 AM",
+  "title": "⚽️ Chelsea v Liverpool",
+  "type": "chelsea"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "4:05 PM",
+  "title": "Eagles (38) @ Cardinals (39)",
+  "type": "eagles"
+ },
+ {
+  "date": "2026-12-12",
+  "time": "12:30 PM",
+  "title": "⚽️ Manchester City v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2026-12-13",
+  "time": "1:00 PM",
+  "title": "Colts (27) @ Eagles (0)",
+  "type": "eagles"
+ },
+ {
+  "date": "2026-12-19",
+  "time": "5:00 PM",
+  "title": "Seahawks (25) @ Eagles (17)",
+  "type": "eagles"
+ },
+ {
+  "date": "2026-12-21",
+  "time": "3:00 PM",
+  "title": "▶️⚽️ Chelsea 0 - Aston Villa 2",
+  "type": "chelsea"
+ },
+ {
+  "date": "2026-12-24",
+  "time": "8:15 PM",
+  "title": "Texans @ Eagles",
+  "type": "eagles"
+ },
+ {
+  "date": "2026-12-27",
+  "time": "9:00 AM",
+  "title": "⚽️ Coventry City v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2026-12-30",
+  "time": "3:15 PM",
+  "title": "⚽️ Ipswich Town v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-01-03",
+  "time": "9:00 AM",
+  "title": "⚽️ Chelsea v Newcastle United",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-01-03",
+  "time": "4:25 PM",
+  "title": "Eagles @ 49ers",
+  "type": "eagles"
+ },
+ {
+  "date": "2027-01-06",
+  "time": "2:30 PM",
+  "title": "⚽️ Crystal Palace v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-01-10",
+  "time": "TBD",
+  "title": "Eagles @ Giants",
+  "type": "eagles"
+ },
+ {
+  "date": "2027-01-16",
+  "time": "10:00 AM",
+  "title": "⚽️ Chelsea v Sunderland",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-01-25",
+  "time": "3:00 PM",
+  "title": "⚽️ Leeds United v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-01-30",
+  "time": "12:30 PM",
+  "title": "⚽️ Chelsea v Nottingham Forest",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-02-06",
+  "time": "12:30 PM",
+  "title": "⚽️ Manchester United v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-02-10",
+  "time": "2:30 PM",
+  "title": "⚽️ Newcastle United v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-02-20",
+  "time": "10:00 AM",
+  "title": "⚽️ Chelsea v Ipswich Town",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-02-28",
+  "time": "9:00 AM",
+  "title": "⚽️ Aston Villa v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-03-03",
+  "time": "3:00 PM",
+  "title": "⚽️ Chelsea v Coventry City",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-03-13",
+  "time": "10:00 AM",
+  "title": "⚽️ Chelsea v Arsenal",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-03-20",
+  "time": "11:00 AM",
+  "title": "⚽️ Hull City v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-04-10",
+  "time": "10:00 AM",
+  "title": "⚽️ Chelsea v Fulham",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-04-17",
+  "time": "10:00 AM",
+  "title": "⚽️ Brighton & Hove Albion v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-04-24",
+  "time": "10:00 AM",
+  "title": "⚽️ Chelsea v Manchester City",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-05-01",
+  "time": "10:00 AM",
+  "title": "⚽️ Liverpool v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-05-08",
+  "time": "10:00 AM",
+  "title": "⚽️ Tottenham Hotspur v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-05-15",
+  "time": "10:00 AM",
+  "title": "⚽️ Chelsea v Everton",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-05-23",
+  "time": "10:00 AM",
+  "title": "⚽️ AFC Bournemouth v Chelsea",
+  "type": "chelsea"
+ },
+ {
+  "date": "2027-05-30",
+  "time": "11:00 AM",
+  "title": "⚽️ Chelsea v Brentford",
+  "type": "chelsea"
+ }
+]
