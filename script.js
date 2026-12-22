@@ -122,8 +122,8 @@ fetch("events.json", { cache: "no-cache" })
 
 // Browser links. The first 8 show as squares on the browser's start page (like Safari favorites);
 // all of them are listed in list_of_browser_links.txt on the desktop. `note` shows only in that file.
-// What plays inside the browser: Wikipedia pages, YouTube video links, OpenStreetMap and Tableau Public.
-// Anything else opens in a new tab.
+// What plays inside the browser: Wikipedia pages, YouTube video links, OpenStreetMap, Tableau Public,
+// and any other site that allows embedding (it's tried first).
 const BROWSER_LINKS = [
   { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Main_Page", color: "#3A4660", note: "Click any link in an article to keep reading" },
   { label: "SpongeBob dashboard", url: LINKS.dashboard, color: "#E2A800", note: "My Tableau Public dashboard" },
@@ -136,6 +136,11 @@ const BROWSER_LINKS = [
   { label: "Rutgers University", url: "https://en.wikipedia.org/wiki/Rutgers_University", color: "#B3261E" },
   { label: "Data analysis", url: "https://en.wikipedia.org/wiki/Data_analysis", color: "#8E6CC9" },
 ];
+
+// Sites known to refuse being shown inside another page. These skip the test and open in a new tab.
+// Visitors can add to their own copy of this list with the "Always open in a new tab" button.
+const KNOWN_BLOCKED = ["google.", "github.com", "linkedin.com", "facebook.com", "instagram.com", "x.com", "twitter.com",
+  "reddit.com", "amazon.", "netflix.com", "nytimes.com", "bing.com", "duckduckgo.com", "tiktok.com"];
 
 // View > Try a font. `pixel` is the font for titles, labels and menus. The first one is the site's default.
 // To change the default for good, add the font file to fonts/ and update @font-face and --pixel in style.css.
@@ -565,10 +570,10 @@ function renderMessages() {
 }
 
 /* =========================================================================
-   Browser. Most big sites refuse to load inside another page, so the browser
-   only shows sources that allow it: Wikipedia (read through its public API and
-   drawn here), YouTube videos, OpenStreetMap and Tableau Public. Everything
-   else opens in a new tab.
+   Browser. Wikipedia is read through its public API and drawn here; YouTube,
+   OpenStreetMap and Tableau Public use their official embeds. Any other site
+   is tried inside the window, except the ones in KNOWN_BLOCKED (or that a
+   visitor marked), which open in a new tab.
    ========================================================================= */
 const WIKI = "https://en.wikipedia.org/wiki/";
 let browserApi = null;
@@ -603,8 +608,16 @@ function browserRoute(raw) {
   if (host === "public.tableau.com" && url.pathname.startsWith("/views/")) {
     return { kind: "frame", url: u, src: u.includes(":embed") ? u : `${u}${u.includes("?") ? "&" : "?"}:showVizHome=no&:embed=true` };
   }
-  return { kind: "tab", url: u, why: `${host} doesn't allow being shown inside other pages` };
+  if (KNOWN_BLOCKED.some((d) => host.includes(d)) || blockedByVisitor().includes(host)) {
+    return { kind: "tab", url: u, why: `${host} doesn't allow being shown inside other pages` };
+  }
+  // Anything else: try it inside the window. Browsers don't tell a page when a site refuses to be
+  // embedded, so the notice bar offers a new tab if the page comes up blank.
+  return { kind: "frame", url: u, src: u.replace(/^http:/i, "https:"), host, tryIt: true };
 }
+const BLOCK_KEY = "browser-blocked";
+const blockedByVisitor = () => { try { return JSON.parse(safeGet(BLOCK_KEY) || "[]"); } catch { return []; } };
+const rememberBlocked = (host) => safeSet(BLOCK_KEY, JSON.stringify([...new Set([...blockedByVisitor(), host])]));
 
 function renderBrowser(win) {
   const input = el("input", { class: "url", "aria-label": "Address", placeholder: "Search Wikipedia or type an address", autocomplete: "off", spellcheck: "false" });
@@ -664,6 +677,13 @@ function renderBrowser(win) {
     input.value = r.url;
     if (r.kind === "wiki") return wikiPage(r.title, entry);
     view.replaceChildren(el("iframe", { class: "frame", src: r.src, title: "Browser page", referrerpolicy: "no-referrer-when-downgrade", allow: "fullscreen; encrypted-media; picture-in-picture", allowfullscreen: "" }));
+    if (r.tryIt) notice.replaceChildren(
+      "Blank page or \"refused to connect\"? This site blocks embedding. ",
+      el("a", { href: r.url, target: "_blank", rel: "noopener", text: "Open in a new tab ↗" }), "  ·  ",
+      el("button", { class: "text-link", type: "button", text: "Always open in a new tab", on: { click: () => {
+        rememberBlocked(r.host); window.open(r.url, "_blank", "noopener");
+        notice.replaceChildren(`Got it. ${r.host} will open in a new tab from now on.`);
+      } } }));
   }
 
   function go(raw) {
