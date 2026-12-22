@@ -1,119 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sriya Vemuri | Data Analyst Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramble OS | Sriya Vemuri's Portfolio</title>
+  <meta name="description" content="Sriya Vemuri's data analytics portfolio, built as an interactive operating system called Ramble OS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <nav>
-      <h2 class="logo">Sriya Vemuri</h2>
-      <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+  <header class="menubar">
+    <div class="menu">
+      <button class="menu-btn menu-logo" aria-haspopup="true" aria-expanded="false">◆ Ramble OS</button>
+      <div class="menu-pop" hidden>
+        <button data-open="about">About Ramble OS</button>
+        <button data-open="help">Help</button>
+        <hr>
+        <button data-action="close-all">Close all windows</button>
+        <button data-action="logout">Log out…</button>
       </div>
-    </nav>
-
-    <div class="hero-content doodle-box">
-      <p class="tag">Data Analyst • Data Science & AI • Rutgers MBS</p>
-      <h1>Turning messy data into clear, useful insights.</h1>
-      <p>
-        I am a Rutgers MBS student in Analytics: Data Science & AI with experience
-        in retail analytics, dashboard design, statistical analysis, and machine learning.
-      </p>
-      <a class="button" href="#projects">View My Work</a>
     </div>
+    <div class="menu">
+      <button class="menu-btn menu-item" aria-haspopup="true" aria-expanded="false">File</button>
+      <div class="menu-pop" hidden>
+        <button data-open="resume">Open Resume.pdf</button>
+        <button data-open="browser">New browser window</button>
+        <hr>
+        <button data-open="messages">Send me a message</button>
+      </div>
+    </div>
+    <div class="menu" id="view-menu">
+      <button class="menu-btn menu-item" aria-haspopup="true" aria-expanded="false">View</button>
+      <div class="menu-pop" hidden>
+        <button data-action="phone-view">Phone view</button>
+        <button data-action="close-all">Show desktop</button>
+        <hr>
+        <p class="menu-label">Try a font</p>
+        <div id="font-options"></div>
+      </div>
+    </div>
+    <span class="menu-right">
+      <span class="menu menu-user">
+        <button class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="Switch user"><span class="user-dot"></span><span id="user-name">Guest</span></button>
+        <span class="menu-pop menu-pop-right" hidden>
+          <button data-action="mode-recruiter" data-mode="recruiter">Recruiter</button>
+          <button data-action="mode-guest" data-mode="guest">Guest</button>
+          <hr>
+          <button data-action="logout">Log out…</button>
+        </span>
+      </span>
+      <span id="menu-weather" class="menu-weather"></span>
+      <span id="menu-clock">--:--</span>
+    </span>
   </header>
 
-  <main>
-    <section id="about" class="section doodle-box">
-      <h2>About Me</h2>
-      <p>
-        I am currently pursuing my Master of Business and Science in Analytics:
-        Data Science & AI at Rutgers University. I also earned my B.S. in Computer
-        Science from Rutgers. My work focuses on using data cleaning, exploratory
-        analysis, KPI development, statistical testing, visualization, and machine
-        learning to support better business decisions.
-      </p>
-    </section>
-
-    <section id="skills" class="section">
-      <h2>Skills</h2>
-      <div class="grid">
-        <div class="card">Python</div>
-        <div class="card">SQL</div>
-        <div class="card">Excel</div>
-        <div class="card">Tableau</div>
-        <div class="card">pandas / NumPy</div>
-        <div class="card">scikit-learn</div>
-        <div class="card">TensorFlow / Keras</div>
-        <div class="card">MongoDB / MySQL</div>
-        <div class="card">React / Node.js</div>
-        <div class="card">Jupyter Notebook</div>
-      </div>
-    </section>
-
-    <section id="experience" class="section">
-      <h2>Experience</h2>
-
-      <div class="timeline-card">
-        <h3>Philadelphia Phillies — Data Analytics Extern</h3>
-        <p class="date">Jan 2026 – Apr 2026</p>
-        <p>
-          Led a 6-person team analyzing historical retail sales data. Cleaned and
-          consolidated data using Python and Excel, developed KPI baselines, ran
-          t-tests, and created executive-ready insights on sales behavior.
-        </p>
-      </div>
-
-      <div class="timeline-card">
-        <h3>Data Storytelling, LLC — Data / Product Extern</h3>
-        <p class="date">Sep 2024 – Dec 2024</p>
-        <p>
-          Built a React.js raffle platform for nonprofits, designed a data-driven
-          dashboard and notification system, and optimized a Supabase database for
-          reliability and performance.
-        </p>
-      </div>
-    </section>
-
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-
-      <div class="project-card">
-        <h3>Predicting Taxi-Out Times at Newark Liberty International Airport</h3>
-        <p>
-          Combined U.S. DOT flight data and NOAA weather data to analyze taxi-out
-          delays. Built Linear Regression, Elastic Net, and Random Forest models
-          using Python and scikit-learn.
-        </p>
-      </div>
-
-      <div class="project-card">
-        <h3>RUCookin</h3>
-        <p>
-          Developed a data-driven recipe and grocery app using Spoonacular and
-          Kroger APIs, Node.js, Express, MongoDB, React Native, and Google Cloud Run.
-        </p>
-      </div>
-    </section>
-
-    <section id="contact" class="section doodle-box contact">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:vemurisriya@gmail.com">vemurisriya@gmail.com</a></p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/sriya-vemuri/" target="_blank">linkedin.com/in/sriya-vemuri</a></p>
-      <p>GitHub: <a href="https://github.com/sriyavemuri" target="_blank">github.com/sriyavemuri</a></p>
-    </section>
+  <main class="desktop" id="desktop" aria-label="Desktop">
+    <ul class="icons" id="icons"></ul>
   </main>
 
-  <footer>
-    <p>© 2026 Sriya Vemuri</p>
-  </footer>
+  <nav class="dock" id="dock" aria-label="Dock"></nav>
+
+  <noscript>
+    <div class="noscript">This site is a tiny operating system that needs JavaScript. You can still reach me on
+      <a href="https://www.linkedin.com/in/sriya-vemuri/">LinkedIn</a> or <a href="https://github.com/sriyavemuri">GitHub</a>.</div>
+  </noscript>
 
   <script src="script.js"></script>
 </body>
