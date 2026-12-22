@@ -942,7 +942,7 @@ function renderSnake(win) {
 /* =========================================================================
    Konami code easter egg
    ========================================================================= */
-const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a", "Enter"];
 let kpos = 0;
 document.addEventListener("keydown", (e) => {
   if (windows.size && document.querySelector(".win.active canvas")) return;    // don't fire mid-game
