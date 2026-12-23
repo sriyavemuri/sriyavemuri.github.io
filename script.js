@@ -455,7 +455,7 @@ const renderHelp = () => el("article", { class: "doc help" },
     el("li", { text: "Drag a window by its title bar and resize it from the bottom-right corner. The green button makes it full size." }),
     el("li", { text: "Close a window with the red button or the Escape key on your real-life keyboard." }),
     el("li", { text: "Want to say hi? Send me a Message through the Messages app :)" })),
-  el("h3", { text: "There is also some easter eggs on this site!" }),
+  el("h3", { text: "There are also some easter eggs on this site!" }),
   el("p", { text: "Check out the calendar, a semi-working browser, a Games folder, and the Trash." }));
 
 const renderAbout = () => el("article", { class: "doc" },
