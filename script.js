@@ -27,23 +27,23 @@ const PROJECTS = [
         `note`: if project unavailable here is where you mention that. make sure links is empty
    ========================================================================= */
   {
+    id: "taxi-ml", file: "Predicting Taxi-Out Times at Newark", source: "personal",
+    date: "Dec 2026", tools: "Python, pandas, scikit-learn, LightGBM",
+    summary: "I built a model that predicts how long planes taxi before takeoff at Newark, using only what is known when the plane leaves the gate. It lands within 5 minutes for 64% of 21,592 flights it had never seen, and its average error is 37% lower than a 14-day running average.",
+    links: [{ label: "Open project", url: "https://github.com/sriyavemuri/predicting-taxi-out-at-ewr" }],
+  },
+  {
+    id: "weather", file: "How Does Bad Weather Disrupt Departures at Newark?", source: "personal",
+    date: "Dec 2026 – present", tools: "In progress",
+    summary: "I'm studying how thunderstorms, snow, heavy rain, gusts, low visibility and low ceilings affect cancellations, pushback delays and taxi-out times for 2024 departures from Newark.",
+    links: [], note: "I will add the link when version 1 is published.",
+  },
+  {
     id: "spongebob", file: "SpongeBob Dialogue Analysis", source: "personal",
     date: "Dec 2025 – Dec 2026", tools: "Python, Tableau",
     summary: "I built a Python pipeline that scraped and cleaned 12,000 lines of dialogue from 115 episodes. Then I built an interactive Tableau Public dashboard on who talks most, who mentions whom, and how each character talks.",
     links: [{ label: "Open dashboard", url: LINKS.dashboard, browser: true },
             { label: "Open project", url: "https://github.com/sriyavemuri/spongebob-dialogue-analysis" }],
-  },
-  {
-    id: "taxi-ml", file: "Predicting Taxi-Out Times at EWR", source: "education",
-    date: "Nov 2025 – Dec 2025", tools: "Python, pandas, scikit-learn",
-    summary: "I predicted tax-out time at EWR to compare three models on a time-based split of 20,500+ flights. Ultimately chose Elastic Net as the best model as it held up best on unseen data.",
-    links: [{ label: "Open project", url: "https://github.com/sriyavemuri/predicting-taxi-out-at-ewr" }],
-  },
-  {
-    id: "taxi-r", file: "Drivers of Taxi-Out Delays at EWR", source: "education",
-    date: "Apr 2026 – May 2026", tools: "R",
-    summary: "I worked with a team to perform regression analysis of 9,327 flights showing that surface congestion, peak hours and rain drive longer taxi-out times at EWR.",
-    links: [{ label: "Open project", url: "https://github.com/sriyavemuri/ewr_airport_delays_inferential-analysis_r" }],
   },
   {
     id: "pipeline", file: "Application Data Pipeline", source: "work",
@@ -110,7 +110,7 @@ const WORK = [
 
 // Calendar. type: "school" (blue), "chelsea" (royal blue) or "eagles" (midnight green).
 // Times are Eastern. Sports dates come from the clubs' published schedules and can move.
-const NOW_NOTE = "Working on a SQL project in BigQuery";
+const NOW_NOTE = "Working on a project about bad weather and departures at Newark";
 const EVENTS = [
   { date: "2027-01-19", title: "Spring classes start", type: "school" },
   { date: "2027-05-11", title: "Graduation!", type: "school" },
@@ -168,12 +168,13 @@ const RECRUITER = {
     "Authorized to work in the US, no sponsorship needed"
   ],
   highlights: [
+    "Built a machine learning model that predicts taxi-out times at Newark within 5 minutes for 64% of 21,592 unseen flights.",
     "Led a team of six through 12 weekly deliverables for the Philadelphia Phillies, ending in a presentation to front-office analytics leadership.",
     "Built a Python pipeline that cut internal application processing from 1 to 2 days to under 2 hours (2,500+ applicants, ≥ 12 semesters).",
     "Published an interactive Tableau Public dashboard built on 12,000 lines of scraped and cleaned data that I gathered.",
   ],
   skills: ["SQL", "Python (pandas, scikit-learn)", "Excel", "Tableau", "Looker Studio", "R", "Regression and t-tests", "Jupyter"],
-  projects: ["phillies", "pipeline", "spongebob"],
+  projects: ["taxi-ml", "weather", "phillies", "pipeline", "spongebob"],
 };
 
 // Messages app. Web3Forms access key to personal email. While it's empty, "Send" opens the visitor's email app instead.
